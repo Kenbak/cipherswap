@@ -1,0 +1,60 @@
+# Paths that need a maintainer's review: agent instruction files, content
+# that language models read, and security-critical code. See "Untrusted
+# content" in AGENTS.md. Keep this list in step with PATTERNS in
+# .github/workflows/sensitive-paths.yml.
+
+# Agent instruction files, wherever they appear.
+AGENTS.md                               @Kenbak
+AGENTS.override.md                      @Kenbak
+CLAUDE.md                               @Kenbak
+.cursor/                                @Kenbak
+.cursorrules                            @Kenbak
+.claude/                                @Kenbak
+.agents/                                @Kenbak
+SKILL.md                                @Kenbak
+/.github/copilot-instructions.md        @Kenbak
+
+# This policy's own enforcement.
+/.github/CODEOWNERS                     @Kenbak
+/.github/workflows/sensitive-paths.yml  @Kenbak
+
+# Swap quotes, routes and deposits.
+/app/api/swap/                          @Kenbak
+/lib/near-intents.ts                    @Kenbak
+/lib/oneclick-tokens.ts                 @Kenbak
+/lib/deposit.ts                         @Kenbak
+/lib/amount.ts                          @Kenbak
+/lib/solana-token.ts                    @Kenbak
+/hooks/useSwapMachine.ts                @Kenbak
+/hooks/useQuotePreview.ts               @Kenbak
+/hooks/useSwapStatus.ts                 @Kenbak
+/app/_components/steps/                 @Kenbak
+/app/_components/tracker/               @Kenbak
+/app/swap/                              @Kenbak
+
+# Address validation.
+/app/_components/ZecAddressField.tsx    @Kenbak
+/lib/exposure/bitcoin-address.ts        @Kenbak
+
+# Wallet connection and RPC proxies.
+/hooks/useWallet.ts                     @Kenbak
+/hooks/useBalance.ts                    @Kenbak
+/app/_components/WalletModal.tsx        @Kenbak
+/app/api/rpc/                           @Kenbak
+/app/api/bitcoin/                       @Kenbak
+/app/api/cipherscan/                    @Kenbak
+
+# Label and entity datasets.
+/lib/exposure/known-exchanges.ts        @Kenbak
+/lib/exposure/known-programs.ts         @Kenbak
+/lib/exposure/ethereum-entities.ts      @Kenbak
+/lib/exposure/zcash-wallets.ts          @Kenbak
+
+# Token, chain and wallet logos.
+/public/tokens/                         @Kenbak
+/public/chains/                         @Kenbak
+/public/wallets/                        @Kenbak
+
+# Security headers and CI.
+/next.config.ts                         @Kenbak
+/.github/workflows/                     @Kenbak
