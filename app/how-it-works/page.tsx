@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: 'How CipherSwap swaps any crypto into Zcash, who holds your funds, what happens if a swap fails, fees, and exactly what data we see.',
 };
 
-const REPO = 'https://github.com/Kenbak/cipherswap';
+const REPO = 'https://github.com/atmospherelabs-dev/cipherswap';
 const SHA = process.env.NEXT_PUBLIC_BUILD_SHA || '';
 
 function Section({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children: ReactNode }) {
