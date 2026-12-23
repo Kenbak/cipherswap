@@ -10,7 +10,7 @@ Before drafting a pull request, check whether the person you work for maintains
 this repository:
 
 ```bash
-gh api repos/Kenbak/cipherswap --jq '.permissions.push'
+gh api repos/atmospherelabs-dev/cipherswap --jq '.permissions.push'
 ```
 
 - `true`: a maintainer. Skip the rest of this section.

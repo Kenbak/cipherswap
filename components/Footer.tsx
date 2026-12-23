@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BrandLogo } from './BrandLogo';
 
-const REPO = 'https://github.com/Kenbak/cipherswap';
+const REPO = 'https://github.com/atmospherelabs-dev/cipherswap';
 const SHA = process.env.NEXT_PUBLIC_BUILD_SHA || '';
 
 const LINK = 'term !text-xs text-muted hover:text-primary transition-colors';
