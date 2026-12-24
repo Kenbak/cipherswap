@@ -1,3 +1,5 @@
+import { zecPayoutError } from '@/lib/deposit';
+
 export interface SourceToken {
   id: string;
   chain: string;
@@ -84,25 +86,8 @@ export const FALLBACK_TOKENS: SourceToken[] = [
   { id: 'near-near', chain: 'near', chainLabel: 'NEAR', token: 'NEAR', decimals: 24, assetId: 'nep141:wrap.near' },
 ];
 
-export const BASE58_CHARS = /^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]+$/;
-
 export function validateZecAddress(addr: string): string | null {
-  if (!addr) return null;
-  if (addr.startsWith('u1') || addr.startsWith('utest')) {
-    if (addr.length < 80) return 'Unified address too short';
-    return null;
-  }
-  if (addr.startsWith('zs') || addr.startsWith('ztestsapling')) {
-    if (addr.length < 70) return 'Sapling address too short';
-    return null;
-  }
-  if (!addr.startsWith('t1') && !addr.startsWith('t3'))
-    return 'Must start with t1, t3, u1, or zs';
-  if (!BASE58_CHARS.test(addr))
-    return 'Contains invalid characters';
-  if (addr.length !== 35)
-    return `Transparent address must be 35 characters (currently ${addr.length})`;
-  return null;
+  return addr ? zecPayoutError(addr) : null;
 }
 
 /** Balance chip in the send field — extra decimals for dust so it does not round to 0. */
