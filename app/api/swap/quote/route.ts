@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { zecPayoutError } from '@/lib/deposit';
 
 const ONECLICK_BASE = 'https://1click.chaindefuser.com/v0';
 const API_KEY = process.env.NEAR_ONECLICK_API_KEY || process.env.NEAR_INTENTS_API_KEY;
@@ -10,15 +11,6 @@ const REFERRAL = 'cipherscan';
 // checksum-valid placeholders: a zero-hash t-address and an Intents refund.
 const DRY_RECIPIENT = 't1Hsc1LR8yKnbbe3twRp88p6vFfC5t7DLbs';
 const DRY_REFUND = AFFILIATE_ADDRESS;
-
-const BASE58 = /^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]+$/;
-
-function isValidZecRecipient(recipient: string): boolean {
-  const isTransparent = (recipient.startsWith('t1') || recipient.startsWith('t3')) && recipient.length === 35 && BASE58.test(recipient);
-  const isUnified = (recipient.startsWith('u1') || recipient.startsWith('utest')) && recipient.length >= 80;
-  const isSapling = (recipient.startsWith('zs') || recipient.startsWith('ztestsapling')) && recipient.length >= 70;
-  return isTransparent || isUnified || isSapling;
-}
 
 function fail(error: string, status: number) {
   return NextResponse.json({ success: false, error }, { status });
@@ -49,8 +41,9 @@ export async function POST(req: NextRequest) {
   if (!isDry && (!recipient || !refundTo)) {
     return fail('Missing required fields: recipient, refundTo', 400);
   }
-  if (!isDry && destinationAsset.includes('zec') && !isValidZecRecipient(recipient!)) {
-    return fail('Invalid ZEC address. Must be a t1/t3 transparent, u1 unified, or zs sapling address.', 400);
+  if (!isDry && destinationAsset.includes('zec')) {
+    const recipientError = zecPayoutError(String(recipient));
+    if (recipientError) return fail(`Invalid ZEC address: ${recipientError}`, 400);
   }
 
   const slippage = Math.min(500, Math.max(10, Number(slippageBps) || 100));

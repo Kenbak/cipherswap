@@ -17,7 +17,7 @@ export function ZecAddressBadge({ address }: { address: string }) {
   return (
     <span className="chip !border-cipher-gold/30 !text-cipher-gold">
       <span className="w-1.5 h-1.5 bg-cipher-gold" aria-hidden />
-      Shielded · {kind === 'unified' ? 'Unified (Orchard)' : 'Sapling'}
+      Shielded · Unified (Orchard)
     </span>
   );
 }
@@ -73,7 +73,7 @@ export function ZecAddressField({
           ) : kind ? (
             <p className="flex items-center gap-1.5 text-xs text-muted">
               <span className="w-1.5 h-1.5 rounded-full bg-cipher-gold" aria-hidden />
-              Shielded {kind === 'unified' ? '· Orchard' : '· Sapling'}
+              Shielded · Orchard
             </p>
           ) : null}
         </div>
